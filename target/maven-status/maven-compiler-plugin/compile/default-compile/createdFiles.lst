@@ -1,1 +1,10 @@
+com/inri/Model/GrupoJovem.class
+com/inri/Model/Responsavel.class
+com/inri/Model/Usuario.class
+com/inri/Model/Coordenador.class
 com/inri/App.class
+com/inri/Model/Participacao.class
+com/inri/Model/Evento.class
+com/inri/Model/Jovem.class
+com/inri/Model/Encontro.class
+com/inri/Model/Presenca.class

@@ -1,0 +1,42 @@
+package com.inri.Model;
+
+import java.time.LocalDate;
+
+public class Presenca {
+    private String id;
+    private LocalDate dataRegistro;
+    private String status;
+
+    public Presenca() {
+    }
+
+    public Presenca(String id, LocalDate dataRegistro, String status) {
+        this.id = id;
+        this.dataRegistro = dataRegistro;
+        this.status = status;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public LocalDate getDataRegistro() {
+        return dataRegistro;
+    }
+
+    public void setDataRegistro(LocalDate dataRegistro) {
+        this.dataRegistro = dataRegistro;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+}
