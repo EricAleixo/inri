@@ -1,6 +1,7 @@
 package com.inri.model;
 
 public class Responsavel extends Usuario {
+
     private String parentesco;
 
     public Responsavel() {

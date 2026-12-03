@@ -9,3 +9,4 @@ public class Coordenador extends Usuario {
         super(id, nome, email, telefone, null, null);
     }
 }
+

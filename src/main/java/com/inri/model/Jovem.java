@@ -3,6 +3,7 @@ package com.inri.model;
 import java.time.LocalDate;
 
 public class Jovem extends Usuario {
+
     private LocalDate dataNascimento;
     private String endereco;
     private String situacao;
