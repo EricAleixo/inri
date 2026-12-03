@@ -1,4 +1,4 @@
-package com.inri.Model;
+package com.inri.model;
 
 public class Coordenador {
     private String id;

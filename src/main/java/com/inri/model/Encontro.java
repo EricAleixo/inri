@@ -1,4 +1,4 @@
-package com.inri.Model;
+package com.inri.model;
 
 import java.time.LocalDate;
 
