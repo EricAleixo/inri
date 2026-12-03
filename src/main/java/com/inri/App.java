@@ -1,9 +1,10 @@
 package com.inri;
 
-public class App 
-{
-    public static void main( String[] args )
-    {
-        System.out.println( "Hello World!" );
+import com.inri.ui.MenuPrincipal;
+import javafx.application.Application;
+
+public class App {
+    public static void main(String[] args) {
+        Application.launch(MenuPrincipal.class, args);
     }
 }
