@@ -1,4 +1,4 @@
-package com.inri.Exceptions;
+package com.inri.exceptions;
 
 public class UsuarioJaExistenteException extends Exception {
 
