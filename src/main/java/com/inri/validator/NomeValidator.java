@@ -6,7 +6,7 @@ public class NomeValidator {
 
     private static final int TAMANHO_MINIMO = 2;
     private static final int TAMANHO_MAXIMO = 100;
-    // Letras (com acentos), espaços, apóstrofo e hífen.
+
     private static final Pattern PADRAO = Pattern.compile("^[\\p{L}]+(?:[ '\\-][\\p{L}]+)*$");
 
     private NomeValidator() {
@@ -22,7 +22,6 @@ public class NomeValidator {
                 && PADRAO.matcher(valor).matches();
     }
 
-    /** Remove espaços nas pontas e colapsa espaços repetidos. */
     public static String normalizar(String nome) {
         return nome == null ? null : nome.trim().replaceAll("\\s+", " ");
     }

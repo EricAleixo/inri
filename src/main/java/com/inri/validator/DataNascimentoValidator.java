@@ -10,7 +10,6 @@ public class DataNascimentoValidator {
     private DataNascimentoValidator() {
     }
 
-    /** A data não pode ser nula, futura, nem implicar idade acima de 120 anos. */
     public static boolean validar(LocalDate dataNascimento) {
         if (dataNascimento == null) {
             return false;
@@ -18,8 +17,7 @@ public class DataNascimentoValidator {
         LocalDate hoje = LocalDate.now();
         return !dataNascimento.isAfter(hoje) && calcularIdade(dataNascimento) <= IDADE_MAXIMA;
     }
-
-    /** Valida a data e exige que a idade esteja entre min e max (inclusive). */
+    
     public static boolean validarFaixaEtaria(LocalDate dataNascimento, int idadeMinima, int idadeMaxima) {
         if (!validar(dataNascimento)) {
             return false;

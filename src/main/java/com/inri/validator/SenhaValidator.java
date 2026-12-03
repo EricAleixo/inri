@@ -8,7 +8,6 @@ public class SenhaValidator {
     private SenhaValidator() {
     }
 
-    /** Mínimo de 8 caracteres, sem espaços, com maiúscula, minúscula e dígito. */
     public static boolean validar(String senha) {
         if (senha == null || senha.length() < TAMANHO_MINIMO || senha.length() > TAMANHO_MAXIMO) {
             return false;
