@@ -1,7 +1,7 @@
 package com.inri.interfaces;
 
-import com.inri.Exceptions.UsuarioJaExistenteException;
-import com.inri.Exceptions.UsuarioNaoEncontradoException;
+import com.inri.exceptions.UsuarioJaExistenteException;
+import com.inri.exceptions.UsuarioNaoEncontradoException;
 import com.inri.model.Usuario;
 import java.util.List;
 
