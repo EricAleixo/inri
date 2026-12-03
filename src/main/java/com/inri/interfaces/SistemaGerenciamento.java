@@ -6,9 +6,9 @@ import com.inri.model.Usuario;
 import java.util.List;
 
 public interface SistemaGerenciamento {
-    public Usuario cadastrar(Usuario usuario) throws UsuarioJaExistenteException;
-    public Usuario atualizar(String id, Usuario usuarioParaAtualizar) throws UsuarioNaoEncontradoException;
-    public Usuario remover(String id) throws UsuarioNaoEncontradoException;
+    public void cadastrar(Usuario usuario) throws UsuarioJaExistenteException;
+    public void atualizar(String id, Usuario usuarioParaAtualizar) throws UsuarioNaoEncontradoException;
+    public void remover(String id) throws UsuarioNaoEncontradoException;
 
     public Usuario procurar(String id) throws UsuarioNaoEncontradoException;
     public Usuario procurarPorNome(String nome) throws UsuarioNaoEncontradoException;
