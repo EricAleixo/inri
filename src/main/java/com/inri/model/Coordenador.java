@@ -8,14 +8,15 @@ public class Coordenador extends Usuario {
     private List<GrupoJovem> grupos;
     private List<Encontro> encontros;
 
-    public Coordenador() {
-    }
-
-    public Coordenador(String id, String nome, String telefone, String email,
-                       List<GrupoJovem> grupos,List<Encontro> encontros) {
-        super(id, nome, email, telefone, null, null);
+    public Coordenador(List<GrupoJovem> grupos, List<Encontro> encontros) {
         this.grupos = new ArrayList<>();
         this.encontros = new ArrayList<>();
+    }
+
+    public Coordenador(String id, String nome, String email, String telefone, String senha, Perfil perfil, List<GrupoJovem> grupos, List<Encontro> encontros) {
+        super(id, nome, email, telefone, senha, perfil);
+        this.grupos = grupos;
+        this.encontros = encontros;
     }
 
     public List<GrupoJovem> getGrupos() {
