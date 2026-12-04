@@ -79,24 +79,4 @@ public class GrupoJovem {
     public void setEncontros(List<Encontro> encontros) {
         this.encontros = encontros;
     }
-
-    public void adicionarJovem(Jovem jovem) {
-        if (jovem != null && !jovens.contains(jovem)) {
-            jovens.add(jovem);
-            jovem.setGrupo(this);
-        }
-    }
-
-    public void removerJovem(Jovem jovem) {
-        if (jovem != null && jovens.remove(jovem)) {
-            jovem.setGrupo(null);
-        }
-    }
-
-    public void adicionarEncontro(Encontro encontro) {
-        if (encontro != null && !encontros.contains(encontro)) {
-            encontros.add(encontro);
-            encontro.setGrupo(this);
-        }
-    }
 }
