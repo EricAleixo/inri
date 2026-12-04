@@ -7,12 +7,12 @@ public class Usuario {
     private String email;
     private String telefone;
     private String senha;
-    private String perfil;
+    private Perfil perfil;
 
     public Usuario() {
     }
 
-    public Usuario(String id, String nome, String email, String telefone, String senha, String perfil) {
+    public Usuario(String id, String nome, String email, String telefone, String senha, Perfil perfil) {
         this.id = id;
         this.nome = nome;
         this.email = email;
@@ -61,11 +61,11 @@ public class Usuario {
         this.senha = senha;
     }
 
-    public String getPerfil() {
+    public Perfil getPerfil() {
         return perfil;
     }
 
-    public void setPerfil(String perfil) {
+    public void setPerfil(Perfil perfil) {
         this.perfil = perfil;
     }
 }
