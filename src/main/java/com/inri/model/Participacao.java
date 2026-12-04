@@ -7,6 +7,9 @@ public class Participacao {
     private LocalDate dataInscricao;
     private String status;
 
+    private Jovem jovem;
+    private Evento evento;
+
     public Participacao() {
     }
 
@@ -38,5 +41,21 @@ public class Participacao {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Jovem getJovem() {
+        return jovem;
+    }
+
+    public void setJovem(Jovem jovem) {
+        this.jovem = jovem;
+    }
+
+    public Evento getEvento() {
+        return evento;
+    }
+
+    public void setEvento(Evento evento) {
+        this.evento = evento;
     }
 }

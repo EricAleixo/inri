@@ -1,6 +1,8 @@
 package com.inri.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Evento {
     private String id;
@@ -9,6 +11,8 @@ public class Evento {
     private LocalDate data;
     private String local;
     private String tipo;
+
+    private List<Participacao> participacoes = new ArrayList<>();
 
     public Evento() {
     }
@@ -68,5 +72,20 @@ public class Evento {
 
     public void setTipo(String tipo) {
         this.tipo = tipo;
+    }
+
+    public List<Participacao> getParticipacoes() {
+        return participacoes;
+    }
+
+    public void setParticipacoes(List<Participacao> participacoes) {
+        this.participacoes = participacoes;
+    }
+
+    public void adicionarParticipacao(Participacao participacao) {
+        if (participacao != null && !participacoes.contains(participacao)) {
+            participacoes.add(participacao);
+            participacao.setEvento(this);
+        }
     }
 }

@@ -7,6 +7,9 @@ public class Presenca {
     private LocalDate dataRegistro;
     private String status;
 
+    private Encontro encontro;
+    private Jovem jovem;
+
     public Presenca() {
     }
 
@@ -38,5 +41,21 @@ public class Presenca {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Encontro getEncontro() {
+        return encontro;
+    }
+
+    public void setEncontro(Encontro encontro) {
+        this.encontro = encontro;
+    }
+
+    public Jovem getJovem() {
+        return jovem;
+    }
+
+    public void setJovem(Jovem jovem) {
+        this.jovem = jovem;
     }
 }

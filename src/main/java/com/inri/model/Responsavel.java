@@ -1,8 +1,13 @@
 package com.inri.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Responsavel extends Usuario {
 
     private String parentesco;
+    private List<Jovem> jovens = new ArrayList<>();
+
 
     public Responsavel() {
     }
@@ -19,4 +24,5 @@ public class Responsavel extends Usuario {
     public void setParentesco(String parentesco) {
         this.parentesco = parentesco;
     }
+
 }

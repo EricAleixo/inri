@@ -1,12 +1,19 @@
 package com.inri.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Jovem extends Usuario {
 
     private LocalDate dataNascimento;
     private String endereco;
     private String situacao;
+
+    private Responsavel responsavel;
+    private GrupoJovem grupo;
+    private List<Presenca> presencas = new ArrayList<>();
+    private List<Participacao> participacoes = new ArrayList<>();
 
     public Jovem() {
     }
@@ -40,5 +47,37 @@ public class Jovem extends Usuario {
 
     public void setSituacao(String situacao) {
         this.situacao = situacao;
+    }
+
+    public Responsavel getResponsavel() {
+        return responsavel;
+    }
+
+    public void setResponsavel(Responsavel responsavel) {
+        this.responsavel = responsavel;
+    }
+
+    public GrupoJovem getGrupo() {
+        return grupo;
+    }
+
+    public void setGrupo(GrupoJovem grupo) {
+        this.grupo = grupo;
+    }
+
+    public List<Presenca> getPresencas() {
+        return presencas;
+    }
+
+    public void setPresencas(List<Presenca> presencas) {
+        this.presencas = presencas;
+    }
+
+    public List<Participacao> getParticipacoes() {
+        return participacoes;
+    }
+
+    public void setParticipacoes(List<Participacao> participacoes) {
+        this.participacoes = participacoes;
     }
 }

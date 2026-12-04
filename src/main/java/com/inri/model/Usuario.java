@@ -68,4 +68,7 @@ public class Usuario {
     public void setPerfil(Perfil perfil) {
         this.perfil = perfil;
     }
+    public void alterarSenha(String novaSenha){
+
+    }
 }

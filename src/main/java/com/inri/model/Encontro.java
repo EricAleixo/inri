@@ -1,6 +1,8 @@
 package com.inri.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Encontro {
     private String id;
@@ -9,6 +11,10 @@ public class Encontro {
     private String horario;
     private String local;
     private String descricao;
+
+    private GrupoJovem grupo;
+    private Coordenador coordenador;
+    private List<Presenca> presencas = new ArrayList<>();
 
     public Encontro() {
     }
@@ -68,5 +74,36 @@ public class Encontro {
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+
+    public GrupoJovem getGrupo() {
+        return grupo;
+    }
+
+    public void setGrupo(GrupoJovem grupo) {
+        this.grupo = grupo;
+    }
+
+    public Coordenador getCoordenador() {
+        return coordenador;
+    }
+
+    public void setCoordenador(Coordenador coordenador) {
+        this.coordenador = coordenador;
+    }
+
+    public List<Presenca> getPresencas() {
+        return presencas;
+    }
+
+    public void setPresencas(List<Presenca> presencas) {
+        this.presencas = presencas;
+    }
+
+    public void adicionarPresenca(Presenca presenca) {
+        if (presenca != null && !presencas.contains(presenca)) {
+            presencas.add(presenca);
+            presenca.setEncontro(this);
+        }
     }
 }
