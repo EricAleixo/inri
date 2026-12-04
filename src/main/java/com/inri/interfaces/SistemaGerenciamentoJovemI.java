@@ -18,6 +18,5 @@ public interface SistemaGerenciamentoJovemI extends SistemaGerenciamentoI {
     public List<Jovem> listarTodos();
 
     public List<Jovem> listarPorSituacao(String situacao);
-    public List<Jovem> listarPorFaixaEtaria(int idadeMinima, int idadeMaxima);
-    public Jovem alterarSituacao(String id, String novaSituacao) throws UsuarioNaoEncontradoException;
+    public List<Jovem> listarPorFaixaEtaria(int idadeMinima, int idadeMaxima);     public Jovem alterarSituacao(String id, String novaSituacao) throws UsuarioNaoEncontradoException;
 }
