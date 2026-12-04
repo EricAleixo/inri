@@ -5,14 +5,17 @@ import java.util.List;
 
 public class Coordenador extends Usuario {
 
-    private List<GrupoJovem> grupos = new ArrayList<>();
-    private List<Encontro> encontros = new ArrayList<>();
+    private List<GrupoJovem> grupos;
+    private List<Encontro> encontros;
 
     public Coordenador() {
     }
 
-    public Coordenador(String id, String nome, String telefone, String email) {
+    public Coordenador(String id, String nome, String telefone, String email,
+                       List<GrupoJovem> grupos,List<Encontro> encontros) {
         super(id, nome, email, telefone, null, null);
+        this.grupos = new ArrayList<>();
+        this.encontros = new ArrayList<>();
     }
 
     public List<GrupoJovem> getGrupos() {
@@ -29,19 +32,5 @@ public class Coordenador extends Usuario {
 
     public void setEncontros(List<Encontro> encontros) {
         this.encontros = encontros;
-    }
-
-    public void adicionarGrupo(GrupoJovem grupo) {
-        if (grupo != null && !grupos.contains(grupo)) {
-            grupos.add(grupo);
-            grupo.setCoordenador(this);
-        }
-    }
-
-    public void adicionarEncontro(Encontro encontro) {
-        if (encontro != null && !encontros.contains(encontro)) {
-            encontros.add(encontro);
-            encontro.setCoordenador(this);
-        }
     }
 }

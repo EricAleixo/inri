@@ -13,10 +13,12 @@ public class Participacao {
     public Participacao() {
     }
 
-    public Participacao(String id, LocalDate dataInscricao, String status) {
+    public Participacao(String id, LocalDate dataInscricao, String status,Jovem jovem,Evento evento) {
         this.id = id;
         this.dataInscricao = dataInscricao;
         this.status = status;
+        this.jovem = jovem;
+        this.evento = evento;
     }
 
     public String getId() {

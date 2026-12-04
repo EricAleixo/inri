@@ -11,17 +11,21 @@ public class GrupoJovem {
     private LocalDate dataCriacao;
 
     private Coordenador coordenador;
-    private List<Jovem> jovens = new ArrayList<>();
-    private List<Encontro> encontros = new ArrayList<>();
+    private List<Jovem> jovens;
+    private List<Encontro> encontros;
 
     public GrupoJovem() {
     }
 
-    public GrupoJovem(String id, String nome, String descricao, LocalDate dataCriacao) {
+    public GrupoJovem(String id, String nome, String descricao, LocalDate dataCriacao,
+                      Coordenador coordenador,List<Jovem> jovens,List<Encontro> encontros) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
         this.dataCriacao = dataCriacao;
+        this.coordenador = coordenador;
+        this.jovens = new ArrayList<>();
+        this.encontros = new ArrayList<>();
     }
 
     public String getId() {
@@ -78,25 +82,5 @@ public class GrupoJovem {
 
     public void setEncontros(List<Encontro> encontros) {
         this.encontros = encontros;
-    }
-
-    public void adicionarJovem(Jovem jovem) {
-        if (jovem != null && !jovens.contains(jovem)) {
-            jovens.add(jovem);
-            jovem.setGrupo(this);
-        }
-    }
-
-    public void removerJovem(Jovem jovem) {
-        if (jovem != null && jovens.remove(jovem)) {
-            jovem.setGrupo(null);
-        }
-    }
-
-    public void adicionarEncontro(Encontro encontro) {
-        if (encontro != null && !encontros.contains(encontro)) {
-            encontros.add(encontro);
-            encontro.setGrupo(this);
-        }
     }
 }

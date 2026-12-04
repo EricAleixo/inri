@@ -6,15 +6,16 @@ import java.util.List;
 public class Responsavel extends Usuario {
 
     private String parentesco;
-    private List<Jovem> jovens = new ArrayList<>();
+    private List<Jovem> jovens;
 
 
     public Responsavel() {
     }
 
-    public Responsavel(String id, String nome, String telefone, String parentesco) {
+    public Responsavel(String id, String nome, String telefone, String parentesco,List<Jovem> jovens) {
         super(id, nome, null, telefone, null, null);
         this.parentesco = parentesco;
+        this.jovens = new ArrayList<>();
     }
 
     public String getParentesco() {

@@ -13,10 +13,12 @@ public class Presenca {
     public Presenca() {
     }
 
-    public Presenca(String id, LocalDate dataRegistro, String status) {
+    public Presenca(String id, LocalDate dataRegistro, String status,Encontro encontro,Jovem jovem) {
         this.id = id;
         this.dataRegistro = dataRegistro;
         this.status = status;
+        this.encontro = encontro;
+        this.jovem = jovem;
     }
 
     public String getId() {
