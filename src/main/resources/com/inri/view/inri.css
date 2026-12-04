@@ -1,0 +1,393 @@
+/* Identidade visual INRI: vinho profundo, creme e vermelho sangue */
+
+.root {
+    -inri-bg: #120406;
+    -inri-surface: #1e0a0d;
+    -inri-surface-2: #2a1014;
+    -inri-border: #4a2227;
+    -inri-gold: #f1d9b8;
+    -inri-gold-dark: #b98f6a;
+    -inri-text: #f6ead9;
+    -inri-muted: #a8877d;
+    -inri-blood: #8e1b1b;
+    -inri-blood-light: #b32424;
+
+    -fx-background-color: -inri-bg;
+    -fx-base: #2a1014;
+    -fx-control-inner-background: -inri-surface;
+    -fx-font-family: "Segoe UI", "Noto Sans", sans-serif;
+    -fx-font-size: 15px;
+    -fx-text-fill: -inri-text;
+}
+
+/* ---------- Textos ---------- */
+
+.label {
+    -fx-text-fill: -inri-text;
+}
+
+.titulo {
+    -fx-font-family: "Georgia", "serif";
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -inri-gold;
+}
+
+.titulo-grande {
+    -fx-font-family: "Georgia", "serif";
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -inri-gold;
+}
+
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-text-fill: -inri-muted;
+}
+
+.rotulo {
+    -fx-font-size: 13px;
+    -fx-padding: 8 0 0 0;
+    -fx-text-fill: -inri-muted;
+}
+
+.secao-titulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -inri-text;
+}
+
+.status-aviso {
+    -fx-font-size: 12px;
+    -fx-text-fill: -inri-gold;
+}
+
+/* ---------- Menu lateral ---------- */
+
+.sidebar {
+    -fx-background-color: #0a0204;
+    -fx-border-color: -inri-border;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-titulo {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 18 0 6 8;
+    -fx-text-fill: -inri-muted;
+}
+
+.nav-botao {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 16;
+    -fx-graphic-text-gap: 14;
+    -fx-font-size: 15px;
+    -fx-text-fill: -inri-muted;
+    -fx-cursor: hand;
+}
+
+.nav-botao:hover {
+    -fx-background-color: rgba(241, 217, 184, 0.07);
+    -fx-text-fill: -inri-text;
+}
+
+.nav-botao:selected {
+    -fx-background-color: linear-gradient(to right, rgba(241, 217, 184, 0.20), rgba(241, 217, 184, 0.07));
+    -fx-border-color: rgba(241, 217, 184, 0.35);
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-font-weight: bold;
+    -fx-text-fill: -inri-gold;
+}
+
+.nav-botao .ikonli-font-icon {
+    -fx-icon-color: -inri-muted;
+    -fx-icon-size: 17;
+}
+
+.nav-botao:hover .ikonli-font-icon {
+    -fx-icon-color: -inri-text;
+}
+
+.nav-botao:selected .ikonli-font-icon {
+    -fx-icon-color: -inri-gold;
+}
+
+.nav-botao-discreto {
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 16;
+    -fx-graphic-text-gap: 12;
+    -fx-text-fill: -inri-muted;
+    -fx-cursor: hand;
+}
+
+.nav-botao-discreto:hover {
+    -fx-text-fill: -inri-gold;
+}
+
+.nav-botao-discreto .ikonli-font-icon {
+    -fx-icon-color: -inri-muted;
+    -fx-icon-size: 15;
+}
+
+.nav-botao-discreto:hover .ikonli-font-icon {
+    -fx-icon-color: -inri-gold;
+}
+
+/* ---------- Cards e início ---------- */
+
+.card {
+    -fx-background-color: -inri-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -inri-border;
+    -fx-border-radius: 14;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 18, 0.1, 0, 6);
+}
+
+.card-numero {
+    -fx-font-family: "Georgia", "serif";
+    -fx-font-size: 40px;
+    -fx-text-fill: -inri-gold;
+}
+
+.card-clicavel {
+    -fx-cursor: hand;
+}
+
+.card-clicavel:hover {
+    -fx-border-color: -inri-gold-dark;
+}
+
+.hero {
+    -fx-background-color: linear-gradient(to right, #1e0a0d, #33111a 70%, #4a1520);
+    -fx-padding: 30 36;
+}
+
+.chip {
+    -fx-background-color: #3a1a1c;
+    -fx-background-radius: 20;
+    -fx-padding: 4 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: -inri-gold;
+}
+
+.indicador-icone {
+    -fx-background-color: #3a1a1c;
+    -fx-background-radius: 12;
+    -fx-min-width: 48;
+    -fx-padding: 12 13;
+    -fx-alignment: CENTER;
+}
+
+.indicador-icone .ikonli-font-icon {
+    -fx-icon-color: -inri-gold;
+    -fx-icon-size: 22;
+}
+
+.indicador-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.atalho {
+    -fx-background-color: -inri-surface-2;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14;
+    -fx-cursor: hand;
+}
+
+.atalho:hover {
+    -fx-background-color: #3a1a1c;
+}
+
+.atalho-icone {
+    -fx-min-width: 26;
+}
+
+.atalho-icone .ikonli-font-icon {
+    -fx-icon-color: -inri-gold;
+    -fx-icon-size: 17;
+}
+
+.atalho-seta .ikonli-font-icon {
+    -fx-icon-color: -inri-muted;
+    -fx-icon-size: 12;
+}
+
+.vazio {
+    -fx-background-radius: 10;
+    -fx-border-color: -inri-border;
+    -fx-border-style: dashed;
+    -fx-border-radius: 10;
+}
+
+.separador {
+    -fx-background-color: -inri-border;
+    -fx-pref-height: 1;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+/* ---------- Campos ---------- */
+
+.text-field,
+.password-field,
+.text-area,
+.combo-box,
+.date-picker,
+.spinner {
+    -fx-background-color: -inri-surface-2;
+    -fx-background-radius: 10;
+    -fx-border-color: -inri-border;
+    -fx-border-radius: 10;
+    -fx-padding: 6 10;
+    -fx-font-size: 15px;
+    -fx-text-fill: -inri-text;
+    -fx-prompt-text-fill: #7a5d57;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused,
+.spinner:focused {
+    -fx-border-color: -inri-gold-dark;
+}
+
+.text-area .content {
+    -fx-background-color: -inri-surface-2;
+}
+
+.combo-box .list-cell,
+.date-picker .text-field,
+.spinner .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: -inri-text;
+}
+
+.barra-filtros {
+    -fx-background-color: -inri-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -inri-border;
+    -fx-border-radius: 12;
+    -fx-padding: 14 16;
+}
+
+/* ---------- Botões ---------- */
+
+.botao-primario,
+.botao-perigo,
+.botao-secundario {
+    -fx-background-radius: 10;
+    -fx-padding: 10 20;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.botao-primario {
+    -fx-background-color: -inri-gold;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2a0d10;
+}
+
+.botao-primario:hover {
+    -fx-background-color: #fbe9cf;
+}
+
+.botao-primario .ikonli-font-icon {
+    -fx-icon-color: #2a0d10;
+    -fx-icon-size: 13;
+}
+
+.botao-perigo {
+    -fx-background-color: -inri-blood;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.botao-perigo:hover {
+    -fx-background-color: -inri-blood-light;
+}
+
+.botao-secundario {
+    -fx-background-color: transparent;
+    -fx-border-color: -inri-gold-dark;
+    -fx-border-radius: 6;
+    -fx-text-fill: -inri-gold;
+}
+
+.botao-secundario:hover {
+    -fx-background-color: -inri-surface-2;
+}
+
+/* ---------- Tabela ---------- */
+
+.table-view {
+    -fx-background-color: -inri-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -inri-border;
+    -fx-border-radius: 8;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #0e0305;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-border-color: -inri-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header {
+    -fx-pref-height: 44;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -inri-gold;
+}
+
+.table-row-cell {
+    -fx-background-color: -inri-surface;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #240b0f;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #5a1a22;
+}
+
+.table-cell {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12;
+    -fx-font-size: 14.5px;
+    -fx-text-fill: -inri-text;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -inri-border;
+    -fx-background-radius: 6;
+}
+
+.rolagem,
+.rolagem > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}

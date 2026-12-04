@@ -1,6 +1,6 @@
 package com.inri;
 
-import com.inri.ui.MenuPrincipal;
+import com.inri.view.MenuPrincipal;
 import javafx.application.Application;
 
 public class App {
