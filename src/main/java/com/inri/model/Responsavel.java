@@ -6,15 +6,17 @@ import java.util.List;
 public class Responsavel extends Usuario {
 
     private String parentesco;
-    private List<Jovem> jovens = new ArrayList<>();
+    private List<Jovem> jovens;
 
-
-    public Responsavel() {
+    public Responsavel(String parentesco, List<Jovem> jovens) {
+        this.parentesco = parentesco;
+        this.jovens = jovens;
     }
 
-    public Responsavel(String id, String nome, String telefone, String parentesco) {
-        super(id, nome, null, telefone, null, null);
+    public Responsavel(String id, String nome, String email, String telefone, String senha, Perfil perfil, String parentesco, List<Jovem> jovens) {
+        super(id, nome, email, telefone, senha, perfil);
         this.parentesco = parentesco;
+        this.jovens = jovens;
     }
 
     public String getParentesco() {
@@ -25,4 +27,11 @@ public class Responsavel extends Usuario {
         this.parentesco = parentesco;
     }
 
+    public List<Jovem> getJovens() {
+        return jovens;
+    }
+
+    public void setJovens(List<Jovem> jovens) {
+        this.jovens = jovens;
+    }
 }

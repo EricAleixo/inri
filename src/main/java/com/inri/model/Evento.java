@@ -12,18 +12,20 @@ public class Evento {
     private String local;
     private String tipo;
 
-    private List<Participacao> participacoes = new ArrayList<>();
+    private List<Participacao> participacoes;
 
     public Evento() {
     }
 
-    public Evento(String id, String nome, String descricao, LocalDate data, String local, String tipo) {
+    public Evento(String id, String nome, String descricao, LocalDate data, String local,
+                  String tipo,List<Participacao> participacoes) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
         this.data = data;
         this.local = local;
         this.tipo = tipo;
+        this.participacoes = new ArrayList<>();
     }
 
     public String getId() {
@@ -80,12 +82,5 @@ public class Evento {
 
     public void setParticipacoes(List<Participacao> participacoes) {
         this.participacoes = participacoes;
-    }
-
-    public void adicionarParticipacao(Participacao participacao) {
-        if (participacao != null && !participacoes.contains(participacao)) {
-            participacoes.add(participacao);
-            participacao.setEvento(this);
-        }
     }
 }

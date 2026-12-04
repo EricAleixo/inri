@@ -14,18 +14,22 @@ public class Encontro {
 
     private GrupoJovem grupo;
     private Coordenador coordenador;
-    private List<Presenca> presencas = new ArrayList<>();
+    private List<Presenca> presencas;
 
     public Encontro() {
     }
 
-    public Encontro(String id, String tema, LocalDate data, String horario, String local, String descricao) {
+    public Encontro(String id, String tema, LocalDate data, String horario, String local,
+                    String descricao,GrupoJovem grupo,Coordenador coordenador,List<Presenca> presencas) {
         this.id = id;
         this.tema = tema;
         this.data = data;
         this.horario = horario;
         this.local = local;
         this.descricao = descricao;
+        this.grupo = grupo;
+        this.coordenador = coordenador;
+        this.presencas = new ArrayList<>();
     }
 
     public String getId() {
@@ -98,12 +102,5 @@ public class Encontro {
 
     public void setPresencas(List<Presenca> presencas) {
         this.presencas = presencas;
-    }
-
-    public void adicionarPresenca(Presenca presenca) {
-        if (presenca != null && !presencas.contains(presenca)) {
-            presencas.add(presenca);
-            presenca.setEncontro(this);
-        }
     }
 }

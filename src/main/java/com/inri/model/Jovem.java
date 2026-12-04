@@ -12,17 +12,31 @@ public class Jovem extends Usuario {
 
     private Responsavel responsavel;
     private GrupoJovem grupo;
-    private List<Presenca> presencas = new ArrayList<>();
-    private List<Participacao> participacoes = new ArrayList<>();
+    private List<Presenca> presencas;
+    private List<Participacao> participacoes;
 
-    public Jovem() {
-    }
-
-    public Jovem(String id, String nome, LocalDate dataNascimento, String telefone, String email, String endereco, String situacao) {
-        super(id, nome, email, telefone, null, null);
+    public Jovem(LocalDate dataNascimento, String endereco, String situacao, Responsavel responsavel,
+                 GrupoJovem grupo, List<Presenca> presencas, List<Participacao> participacoes) {
         this.dataNascimento = dataNascimento;
         this.endereco = endereco;
         this.situacao = situacao;
+        this.responsavel = responsavel;
+        this.grupo = grupo;
+        this.presencas = new ArrayList<>();
+        this.participacoes = new ArrayList<>();
+    }
+
+    public Jovem(String id, String nome, String email, String telefone, String senha, Perfil perfil,
+                 LocalDate dataNascimento, String endereco, String situacao, Responsavel responsavel,
+                 GrupoJovem grupo, List<Presenca> presencas, List<Participacao> participacoes) {
+        super(id, nome, email, telefone, senha, perfil);
+        this.dataNascimento = dataNascimento;
+        this.endereco = endereco;
+        this.situacao = situacao;
+        this.responsavel = responsavel;
+        this.grupo = grupo;
+        this.presencas = presencas;
+        this.participacoes = participacoes;
     }
 
     public LocalDate getDataNascimento() {
