@@ -62,6 +62,16 @@
     -fx-text-fill: -inri-gold;
 }
 
+.status-ok {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7fd18b;
+}
+
+.status-erro {
+    -fx-font-size: 12px;
+    -fx-text-fill: #ff8a80;
+}
+
 /* ---------- Menu lateral ---------- */
 
 .sidebar {
@@ -325,6 +335,11 @@
     -fx-background-color: -inri-surface-2;
 }
 
+.botao-secundario .ikonli-font-icon {
+    -fx-icon-color: -inri-gold;
+    -fx-icon-size: 13;
+}
+
 /* ---------- Tabela ---------- */
 
 .table-view {
@@ -348,6 +363,12 @@
 
 .table-view .column-header {
     -fx-pref-height: 44;
+    -fx-padding: 0 12;
+}
+
+.table-view .column-header .label {
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
 }
 
 .table-view .column-header .label {
@@ -390,4 +411,32 @@
     -fx-background-color: transparent;
     -fx-background: transparent;
     -fx-border-color: transparent;
+}
+
+.avatar-fundo {
+    -fx-fill: -inri-gold;
+    -fx-opacity: 0.25;
+}
+
+.avatar-iniciais {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -inri-gold;
+}
+
+.list-view {
+    -fx-background-color: -inri-surface-2;
+    -fx-background-radius: 8;
+    -fx-border-color: -inri-border;
+    -fx-border-radius: 8;
+}
+
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -inri-text;
+    -fx-padding: 6 10;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #5a1a22;
 }

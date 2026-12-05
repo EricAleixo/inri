@@ -1,8 +1,10 @@
 package com.inri.system;
 
+import com.inri.exceptions.EmailJaCadastradoException;
 import com.inri.exceptions.UsuarioJaExistenteException;
 import com.inri.exceptions.UsuarioNaoEncontradoException;
 import com.inri.interfaces.SistemaGerenciamentoResponsavelI;
+import com.inri.model.Jovem;
 import com.inri.model.Responsavel;
 
 import java.util.ArrayList;
@@ -10,6 +12,12 @@ import java.util.List;
 public class SistemaGerenciamentoResponsavel implements SistemaGerenciamentoResponsavelI {
 
     private List<Responsavel> responsaveis;
+
+    private Runnable aoAlterar = () -> { };
+
+    public void setAoAlterar(Runnable aoAlterar) {
+        this.aoAlterar = aoAlterar;
+    }
 
     public SistemaGerenciamentoResponsavel() {
         this.responsaveis = new ArrayList<>();
@@ -22,7 +30,9 @@ public class SistemaGerenciamentoResponsavel implements SistemaGerenciamentoResp
                 throw new UsuarioJaExistenteException("Já existe um responsável com o id: " + responsavel.getId());
             }
         }
+        verificarEmail(responsavel.getEmail(), null);
         responsaveis.add(responsavel);
+        aoAlterar.run();
         return responsavel;
     }
 
@@ -30,10 +40,15 @@ public class SistemaGerenciamentoResponsavel implements SistemaGerenciamentoResp
     public Responsavel atualizar(String id, Responsavel responsavelParaAtualizar) throws UsuarioNaoEncontradoException {
         for (Responsavel r : responsaveis) {
             if (r.getId().equals(id)) {
+                verificarEmail(responsavelParaAtualizar.getEmail(), id);
                 r.setNome(responsavelParaAtualizar.getNome());
+                if (responsavelParaAtualizar.getSenha() != null) {
+                    r.setSenha(responsavelParaAtualizar.getSenha());
+                }
                 r.setEmail(responsavelParaAtualizar.getEmail());
                 r.setTelefone(responsavelParaAtualizar.getTelefone());
                 r.setParentesco(responsavelParaAtualizar.getParentesco());
+                aoAlterar.run();
                 return r;
             }
         }
@@ -44,7 +59,13 @@ public class SistemaGerenciamentoResponsavel implements SistemaGerenciamentoResp
     public Responsavel remover(String id) throws UsuarioNaoEncontradoException {
         for (Responsavel r : responsaveis){
             if(r.getId().equals(id)){
+                if (r.getJovens() != null) {
+                    for (Jovem j : r.getJovens()) {
+                        j.setResponsavel(null);
+                    }
+                }
                 responsaveis.remove(r);
+                aoAlterar.run();
                 return r;
             }
         }
@@ -89,6 +110,15 @@ public class SistemaGerenciamentoResponsavel implements SistemaGerenciamentoResp
             }
         }
         throw new UsuarioNaoEncontradoException("Responsável de email: " + email+" não encontrado!");
+    }
+
+    private void verificarEmail(String email, String idIgnorado) {
+        for (Responsavel x : responsaveis) {
+            if (x.getEmail() != null && x.getEmail().equalsIgnoreCase(email)
+                    && !x.getId().equals(idIgnorado)) {
+                throw new EmailJaCadastradoException("Já existe um responsável com o e-mail: " + email);
+            }
+        }
     }
 
     @Override

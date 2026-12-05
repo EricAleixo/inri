@@ -1,5 +1,12 @@
 package com.inri.view;
 
+import java.util.function.Consumer;
+
+import com.inri.exceptions.EmailNaoEncontradoException;
+import com.inri.exceptions.SenhaInvalidaException;
+import com.inri.model.Usuario;
+import com.inri.service.AutenticacaoService;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -10,10 +17,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-/** Tela de login (somente visual): cada tipo de usuário poderá entrar e ver suas informações. */
 public class LoginView extends StackPane {
 
-    public LoginView() {
+    public LoginView(AutenticacaoService autenticacao, Consumer<Usuario> aoEntrar) {
         ImageView logo = Tema.logoView(150);
 
         Label titulo = new Label("Bem-vindo");
@@ -32,13 +38,31 @@ public class LoginView extends StackPane {
         entrar.setMaxWidth(Double.MAX_VALUE);
         entrar.setPrefHeight(48);
 
+        Label erro = new Label();
+        erro.getStyleClass().add("status-aviso");
+        erro.setWrapText(true);
+
+        Runnable tentar = () -> {
+            try {
+                Usuario u = autenticacao.autenticar(email.getText(), senha.getText());
+                senha.clear();
+                erro.setText("");
+                aoEntrar.accept(u);
+            } catch (EmailNaoEncontradoException | SenhaInvalidaException ex) {
+                erro.setText(ex.getMessage());
+            }
+        };
+        entrar.setOnAction(e -> tentar.run());
+        email.setOnAction(e -> senha.requestFocus());
+        senha.setOnAction(e -> tentar.run());
+
         VBox logoBox = new VBox(logo);
         logoBox.setAlignment(Pos.CENTER);
 
         VBox card = new VBox(10, logoBox, titulo, sub,
                 Tema.rotulo("E-mail"), email,
                 Tema.rotulo("Senha"), senha,
-                entrar);
+                entrar, erro);
         card.getStyleClass().add("card");
         card.setAlignment(Pos.CENTER_LEFT);
         card.setMaxWidth(560);

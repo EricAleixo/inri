@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import javafx.geometry.Insets;
@@ -25,14 +26,22 @@ public class InicioView extends ScrollPane {
 
     private final Consumer<String> ir;
 
-    public InicioView(Consumer<String> ir) {
+    private final String nomeUsuario;
+    private final Map<String, Integer> contagens;
+
+    public InicioView(Consumer<String> ir, String nomeUsuario, Map<String, Integer> contagens) {
         this.ir = ir;
+        this.nomeUsuario = nomeUsuario;
+        this.contagens = contagens;
         getStyleClass().add("rolagem");
         setFitToWidth(true);
 
         VBox raiz = new VBox(24);
         raiz.setPadding(new Insets(32, 36, 32, 36));
-        raiz.getChildren().addAll(hero(), indicadores(), colunas());
+        raiz.getChildren().add(hero());
+        if (contagens != null) {
+            raiz.getChildren().addAll(indicadores(), colunas());
+        }
         setContent(raiz);
 
         int i = 0;
@@ -46,18 +55,23 @@ public class InicioView extends ScrollPane {
         String saudacao = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
         String data = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM 'de' yyyy", new Locale("pt", "BR")));
 
-        Label titulo = new Label(saudacao + ", coordenação");
+        Label titulo = new Label(saudacao + ", " + nomeUsuario);
         titulo.getStyleClass().add("titulo-grande");
-        Label sub = new Label("Acompanhe jovens, encontros e eventos do grupo em um só lugar.");
+        Label sub = new Label(contagens != null
+                ? "Acompanhe jovens, encontros e eventos do grupo em um só lugar."
+                : "Veja suas informações no menu \"Meu perfil\".");
         sub.getStyleClass().add("subtitulo");
         sub.setWrapText(true);
         Label dataLbl = new Label(data.substring(0, 1).toUpperCase() + data.substring(1));
         dataLbl.getStyleClass().add("chip");
 
-        Button novoJovem = Tema.botao("Cadastrar jovem", "botao-primario", "fas-plus");
-        novoJovem.setOnAction(e -> ir.accept("Jovens"));
+        Button novoJovem = contagens != null ? Tema.botao("Cadastrar jovem", "botao-primario", "fas-plus")
+                : Tema.botao("Meu perfil", "botao-primario", "fas-id-card");
+        novoJovem.setOnAction(e -> ir.accept(contagens != null ? "Jovens" : "Meu perfil"));
         Button agendar = Tema.botao("Agendar encontro", "botao-secundario");
         agendar.setOnAction(e -> ir.accept("Encontros"));
+        agendar.setVisible(contagens != null);
+        agendar.setManaged(contagens != null);
 
         VBox texto = new VBox(10, dataLbl, titulo, sub, new HBox(10, novoJovem, agendar));
         ((HBox) texto.getChildren().get(3)).setPadding(new Insets(8, 0, 0, 0));
@@ -86,7 +100,7 @@ public class InicioView extends ScrollPane {
         Label ic = new Label();
         ic.setGraphic(Tema.icone(icone));
         ic.getStyleClass().add("indicador-icone");
-        Label numero = new Label("0");
+        Label numero = new Label(String.valueOf(contagens.getOrDefault(destino, 0)));
         numero.getStyleClass().add("card-numero");
         Label rotulo = new Label(titulo);
         rotulo.getStyleClass().add("indicador-titulo");

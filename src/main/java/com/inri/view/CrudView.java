@@ -13,7 +13,9 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.Region;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
@@ -26,7 +28,9 @@ import javafx.scene.layout.VBox;
 
 /**
  * Base das telas de cadastro: filtros no topo, tabela à esquerda e formulário à direita.
- * Nenhuma ação está ligada a um sistema ainda; os botões apenas avisam isso.
+ * As subclasses ligam as ações a um sistema de gerenciamento sobrescrevendo
+ * {@link #recarregar()}, {@link #preencher}, {@link #limpar()}, {@link #buscar()},
+ * {@link #salvar()} e {@link #excluir()}; as que não sobrescrevem apenas avisam que falta implementar.
  * As subclasses devem chamar {@link #montar()} no fim do construtor.
  */
 public abstract class CrudView<T> extends VBox {
@@ -34,6 +38,8 @@ public abstract class CrudView<T> extends VBox {
     protected final TableView<T> tabela = new TableView<>();
     protected final ObservableList<T> itens = FXCollections.observableArrayList();
     protected final GridPane formulario = new GridPane();
+    protected ComboBox<String> criterioBusca;
+    protected TextField textoBusca;
     private final Label status = new Label();
     private final String titulo;
     private final String subtitulo;
@@ -57,7 +63,10 @@ public abstract class CrudView<T> extends VBox {
     protected HBox barraBusca(String... criterios) {
         ComboBox<String> criterio = new ComboBox<>(FXCollections.observableArrayList(criterios));
         criterio.getSelectionModel().selectFirst();
+        criterioBusca = criterio;
         TextField texto = new TextField();
+        textoBusca = texto;
+        texto.setOnAction(e -> buscar());
         texto.setPromptText("Digite para buscar...");
         texto.setPrefWidth(280);
         HBox.setHgrow(texto, Priority.ALWAYS);
@@ -82,6 +91,51 @@ public abstract class CrudView<T> extends VBox {
 
     protected void novo() {
         tabela.getSelectionModel().clearSelection();
+        limpar();
+        mensagem("", "");
+    }
+
+    protected void novoSemMensagem() {
+        tabela.getSelectionModel().clearSelection();
+        limpar();
+    }
+
+    protected void recarregar() {
+    }
+
+    protected void preencher(T item) {
+    }
+
+    protected void limpar() {
+    }
+
+    protected T selecionado() {
+        return tabela.getSelectionModel().getSelectedItem();
+    }
+
+    protected void sucesso(String texto) {
+        mensagem(texto, "status-ok");
+    }
+
+    protected void erro(String texto) {
+        mensagem(texto, "status-erro");
+    }
+
+    protected boolean confirmar(String pergunta) {
+        Alert a = new Alert(Alert.AlertType.CONFIRMATION, pergunta, ButtonType.YES, ButtonType.NO);
+        a.setHeaderText(null);
+        a.setTitle("Confirmação");
+        return a.showAndWait().filter(b -> b == ButtonType.YES).isPresent();
+    }
+
+    private void mensagem(String texto, String classe) {
+        status.getStyleClass().removeAll("status-ok", "status-erro", "status-aviso");
+        status.getStyleClass().add(classe.isEmpty() ? "status-aviso" : classe);
+        status.setText(texto);
+        status.setOpacity(0);
+        FadeTransition f = new FadeTransition(Duration.millis(300), status);
+        f.setToValue(1);
+        f.play();
     }
 
     protected void adicionarCampo(String rotulo, Node campo) {
@@ -90,11 +144,7 @@ public abstract class CrudView<T> extends VBox {
     }
 
     protected void naoImplementado() {
-        status.setText("Tela sem funcionalidade: o sistema de gerenciamento ainda não foi implementado.");
-        status.setOpacity(0);
-        FadeTransition f = new FadeTransition(Duration.millis(300), status);
-        f.setToValue(1);
-        f.play();
+        mensagem("Tela sem funcionalidade: o sistema de gerenciamento ainda não foi implementado.", "");
     }
 
     protected void montar() {
@@ -123,6 +173,11 @@ public abstract class CrudView<T> extends VBox {
 
         tabela.getColumns().addAll(colunas());
         tabela.setItems(itens);
+        tabela.getSelectionModel().selectedItemProperty().addListener((o, antes, novo) -> {
+            if (novo != null) {
+                preencher(novo);
+            }
+        });
         Label vazio = new Label("Nenhum registro para exibir");
         vazio.getStyleClass().add("subtitulo");
         tabela.setPlaceholder(vazio);
@@ -170,6 +225,8 @@ public abstract class CrudView<T> extends VBox {
         HBox corpo = new HBox(20, esquerda, card);
         VBox.setVgrow(corpo, Priority.ALWAYS);
         getChildren().add(corpo);
+
+        recarregar();
 
         // Animação de entrada em cascata
         int i = 0;

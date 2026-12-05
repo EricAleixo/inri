@@ -1,6 +1,5 @@
 package com.inri.model;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class Responsavel extends Usuario {

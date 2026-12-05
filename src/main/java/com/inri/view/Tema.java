@@ -113,4 +113,24 @@ public final class Tema {
         });
         return c;
     }
+
+    public static <T> void exibir(javafx.scene.control.ComboBox<T> combo, Function<T, String> texto) {
+        combo.setConverter(new javafx.util.StringConverter<>() {
+            @Override
+            public String toString(T item) {
+                return item == null ? "" : texto.apply(item);
+            }
+
+            @Override
+            public T fromString(String s) {
+                return null;
+            }
+        });
+    }
+
+    public static <T> void atualizarItens(javafx.scene.control.ComboBox<T> combo, java.util.List<T> itens) {
+        T atual = combo.getValue();
+        combo.getItems().setAll(itens);
+        combo.setValue(atual != null && combo.getItems().contains(atual) ? atual : null);
+    }
 }
