@@ -1,5 +1,7 @@
 package com.inri.model;
 
+import java.util.Objects;
+
 public class Usuario {
 
     private String id;
@@ -67,5 +69,22 @@ public class Usuario {
 
     public void setPerfil(Perfil perfil) {
         this.perfil = perfil;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Usuario other = (Usuario) obj;
+        return Objects.equals(id, other.id);
     }
 }

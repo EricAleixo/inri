@@ -26,13 +26,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/**
- * Base das telas de cadastro: filtros no topo, tabela à esquerda e formulário à direita.
- * As subclasses ligam as ações a um sistema de gerenciamento sobrescrevendo
- * {@link #recarregar()}, {@link #preencher}, {@link #limpar()}, {@link #buscar()},
- * {@link #salvar()} e {@link #excluir()}; as que não sobrescrevem apenas avisam que falta implementar.
- * As subclasses devem chamar {@link #montar()} no fim do construtor.
- */
 public abstract class CrudView<T> extends VBox {
 
     protected final TableView<T> tabela = new TableView<>();
@@ -54,12 +47,10 @@ public abstract class CrudView<T> extends VBox {
 
     protected abstract void camposDoFormulario();
 
-    /** Controles de busca/filtro exibidos acima da tabela. */
     protected Node filtros() {
         return null;
     }
 
-    /** Barra padrão: critério + texto + botão Buscar (mapeia os procurarPor* das interfaces). */
     protected HBox barraBusca(String... criterios) {
         ComboBox<String> criterio = new ComboBox<>(FXCollections.observableArrayList(criterios));
         criterio.getSelectionModel().selectFirst();
@@ -87,12 +78,6 @@ public abstract class CrudView<T> extends VBox {
 
     protected void excluir() {
         naoImplementado();
-    }
-
-    protected void novo() {
-        tabela.getSelectionModel().clearSelection();
-        limpar();
-        mensagem("", "");
     }
 
     protected void novoSemMensagem() {
@@ -156,11 +141,9 @@ public abstract class CrudView<T> extends VBox {
         Label s = new Label(subtitulo);
         s.getStyleClass().add("subtitulo");
 
-        Button bNovo = Tema.botao("Novo", "botao-primario", "fas-plus");
-        bNovo.setOnAction(e -> novo());
         Region espaco = new Region();
         HBox.setHgrow(espaco, Priority.ALWAYS);
-        HBox cabecalho = new HBox(new VBox(2, t, s), espaco, bNovo);
+        HBox cabecalho = new HBox(new VBox(2, t, s), espaco);
         cabecalho.setAlignment(Pos.CENTER_LEFT);
         getChildren().add(cabecalho);
 
@@ -191,7 +174,7 @@ public abstract class CrudView<T> extends VBox {
         VBox.setVgrow(tabela, Priority.ALWAYS);
         HBox.setHgrow(esquerda, Priority.ALWAYS);
 
-        // Formulário (painel lateral)
+
         Label tf = new Label("Detalhes");
         tf.getStyleClass().add("secao-titulo");
         formulario.setVgap(6);
@@ -228,7 +211,7 @@ public abstract class CrudView<T> extends VBox {
 
         recarregar();
 
-        // Animação de entrada em cascata
+
         int i = 0;
         for (Node filho : getChildren()) {
             Tema.entrar(filho, 60 * i++);

@@ -17,14 +17,6 @@ public class DataNascimentoValidator {
         LocalDate hoje = LocalDate.now();
         return !dataNascimento.isAfter(hoje) && calcularIdade(dataNascimento) <= IDADE_MAXIMA;
     }
-    
-    public static boolean validarFaixaEtaria(LocalDate dataNascimento, int idadeMinima, int idadeMaxima) {
-        if (!validar(dataNascimento)) {
-            return false;
-        }
-        int idade = calcularIdade(dataNascimento);
-        return idade >= idadeMinima && idade <= idadeMaxima;
-    }
 
     public static int calcularIdade(LocalDate dataNascimento) {
         return Period.between(dataNascimento, LocalDate.now()).getYears();

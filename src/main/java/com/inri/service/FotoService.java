@@ -15,7 +15,7 @@ public class FotoService {
     public static final List<String> EXTENSOES = List.of("png", "jpg", "jpeg", "gif", "bmp");
     private static final long TAMANHO_MAXIMO = 5L * 1024 * 1024;
 
-    private final Path pasta = Path.of(System.getProperty("user.home"), ".inri", "fotos");
+    private final Path pasta = Path.of("dados", "fotos");
 
     public String salvar(File origem, String idUsuario) throws DadosInvalidosException {
         if (origem == null || !origem.isFile()) {

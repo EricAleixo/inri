@@ -10,7 +10,9 @@ import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.animation.TranslateTransition;
 import javafx.application.Application;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import com.inri.exceptions.PersistenciaException;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.Priority;
@@ -52,7 +54,6 @@ public class MenuPrincipal extends Application {
     private final Map<String, ToggleButton> botoes = new LinkedHashMap<>();
     private Map<String, Supplier<Node>> telas;
 
-    /** Usado pela tela inicial para abrir outras áreas (e marcar o item do menu). */
     private void navegarPara(String nome) {
         ToggleButton b = botoes.get(nome);
         if (b != null) {
@@ -72,7 +73,7 @@ public class MenuPrincipal extends Application {
     private final CadastroService cadastro = new CadastroService(jovens, responsaveis, coordenadores);
     private final FotoService fotos = new FotoService();
     private final Persistencia persistencia = new Persistencia(
-            new ArquivoDados(Path.of(System.getProperty("user.home"), ".inri", "dados.txt")),
+            new ArquivoDados(Path.of("dados", "dados.txt")),
             jovens, responsaveis, coordenadores, grupos, encontros, eventos);
     private final AutenticacaoService autenticacao = new AutenticacaoService(jovens, responsaveis, coordenadores);
 
@@ -120,6 +121,18 @@ public class MenuPrincipal extends Application {
         persistencia.salvar();
     }
 
+    private void salvarManualmente() {
+        Alert alerta;
+        try {
+            persistencia.salvarOuFalhar();
+            alerta = new Alert(Alert.AlertType.INFORMATION, "Dados salvos com sucesso.");
+        } catch (PersistenciaException e) {
+            alerta = new Alert(Alert.AlertType.ERROR, "Erro ao salvar: " + e.getMessage());
+        }
+        alerta.setHeaderText(null);
+        alerta.showAndWait();
+    }
+
     private void mostrarLogin() {
         usuarioLogado = null;
         botoes.clear();
@@ -156,7 +169,12 @@ public class MenuPrincipal extends Application {
             sair.setMaxWidth(Double.MAX_VALUE);
             sair.setOnAction(e -> mostrarLogin());
             VBox.setMargin(sair, new Insets(0, 0, 6, 0));
-            menu.getChildren().add(sair);
+
+            Button salvar = Tema.botao("Salvar dados", "botao-secundario", "fas-save");
+            salvar.setMaxWidth(Double.MAX_VALUE);
+            salvar.setOnAction(e -> salvarManualmente());
+            VBox.setMargin(salvar, new Insets(0, 0, 6, 0));
+            menu.getChildren().addAll(salvar, sair);
 
             ToggleGroup grupo = new ToggleGroup();
             Map<String, Supplier<Node>> telas = new LinkedHashMap<>();
@@ -245,17 +263,13 @@ public class MenuPrincipal extends Application {
         ajustando = false;
     }
 
-    /**
-     * No WSLg o gerenciador de janelas costuma ignorar "maximizar" e "tela cheia".
-     * Aqui, se o pedido não surtir efeito, a janela é redimensionada manualmente.
-     */
     private void configurarMaximizar(Stage stage) {
         stage.maximizedProperty().addListener((obs, antes, agora) -> {
             if (ajustando) {
                 return;
             }
             if (agora) {
-                if (telaCheiaManual) { // segundo clique no botão: volta ao normal
+                if (telaCheiaManual) {
                     restaurarTela(stage);
                     return;
                 }

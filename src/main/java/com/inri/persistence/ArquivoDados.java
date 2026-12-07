@@ -1,11 +1,12 @@
 package com.inri.persistence;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -133,7 +134,13 @@ public class ArquivoDados {
     public BaseDados carregar() throws PersistenciaException {
         List<String> linhas;
         try {
-            linhas = Files.readAllLines(caminho, StandardCharsets.UTF_8);
+            linhas = new ArrayList<>();
+            try (BufferedReader leitor = Files.newBufferedReader(caminho, StandardCharsets.UTF_8)) {
+                String texto;
+                while ((texto = leitor.readLine()) != null) {
+                    linhas.add(texto);
+                }
+            }
         } catch (IOException e) {
             throw new PersistenciaException("Não foi possível ler " + caminho + ": " + e.getMessage(), e);
         }
@@ -395,14 +402,10 @@ public class ArquivoDados {
 
     private void gravar(String conteudo) throws PersistenciaException {
         try {
-            Path pasta = caminho.toAbsolutePath().getParent();
-            Files.createDirectories(pasta);
-            Path temporario = pasta.resolve(caminho.getFileName() + ".tmp");
-            Files.writeString(temporario, conteudo, StandardCharsets.UTF_8);
-            try {
-                Files.move(temporario, caminho, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException e) {
-                Files.move(temporario, caminho, StandardCopyOption.REPLACE_EXISTING);
+            Files.createDirectories(caminho.toAbsolutePath().getParent());
+            try (BufferedWriter escritor = new BufferedWriter(
+                    new FileWriter(caminho.toFile(), StandardCharsets.UTF_8))) {
+                escritor.write(conteudo);
             }
         } catch (IOException e) {
             throw new PersistenciaException("Não foi possível salvar " + caminho + ": " + e.getMessage(), e);

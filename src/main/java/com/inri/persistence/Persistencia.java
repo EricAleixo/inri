@@ -61,6 +61,14 @@ public class Persistencia {
     }
 
     public void salvar() {
+        try {
+            salvarOuFalhar();
+        } catch (PersistenciaException e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
+    public void salvarOuFalhar() throws PersistenciaException {
         BaseDados atual = base;
         atual.jovens.clear();
         atual.jovens.addAll(jovens.listarTodos());
@@ -78,11 +86,7 @@ public class Persistencia {
         atual.encontros.forEach(e -> atual.presencas.addAll(e.getPresencas()));
         atual.participacoes.clear();
         atual.eventos.forEach(e -> atual.participacoes.addAll(e.getParticipacoes()));
-        try {
-            arquivo.salvar(atual);
-        } catch (PersistenciaException e) {
-            System.err.println(e.getMessage());
-        }
+        arquivo.salvar(atual);
     }
 
     private void distribuir(BaseDados dados) {

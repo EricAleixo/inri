@@ -1,5 +1,7 @@
 package com.inri.model;
 
+import java.util.Objects;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -82,5 +84,22 @@ public class GrupoJovem {
 
     public void setEncontros(List<Encontro> encontros) {
         this.encontros = encontros;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        GrupoJovem other = (GrupoJovem) obj;
+        return Objects.equals(id, other.id);
     }
 }

@@ -72,8 +72,17 @@ public class PerfilView extends ScrollPane {
         cardDados.getStyleClass().add("card");
         preencherDados();
 
-        VBox raiz = new VBox(18, cabecalho, cardDados, blocoSobreMim());
-        raiz.setMaxWidth(760);
+        Node cardSobre = blocoSobreMim();
+        HBox cards = new HBox(18, cardDados, cardSobre);
+        cards.setAlignment(Pos.TOP_LEFT);
+        for (Node c : new Node[] { cardDados, cardSobre }) {
+            HBox.setHgrow(c, Priority.ALWAYS);
+            ((VBox) c).setPrefWidth(0);
+            ((VBox) c).setMaxWidth(Double.MAX_VALUE);
+        }
+
+        VBox raiz = new VBox(18, cabecalho, cards);
+        raiz.setMaxWidth(1100);
         raiz.setPadding(new Insets(32, 36, 32, 36));
         setContent(raiz);
 

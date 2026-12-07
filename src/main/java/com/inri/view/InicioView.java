@@ -21,7 +21,6 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
-/** Painel inicial: saudação, indicadores clicáveis, acesso rápido e agenda. */
 public class InicioView extends ScrollPane {
 
     private final Consumer<String> ir;
@@ -53,7 +52,7 @@ public class InicioView extends ScrollPane {
     private Node hero() {
         int h = LocalTime.now().getHour();
         String saudacao = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
-        String data = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM 'de' yyyy", new Locale("pt", "BR")));
+        String data = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM 'de' yyyy", Locale.forLanguageTag("pt-BR")));
 
         Label titulo = new Label(saudacao + ", " + nomeUsuario);
         titulo.getStyleClass().add("titulo-grande");

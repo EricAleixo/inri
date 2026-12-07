@@ -1,5 +1,7 @@
 package com.inri.model;
 
+import java.util.Objects;
+
 import java.time.LocalDate;
 
 public class Perfil {
@@ -45,5 +47,24 @@ public class Perfil {
 
     public void setFotoDePerfil(String fotoDePerfil) {
         this.fotoDePerfil = fotoDePerfil;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(biografia, fotoDePerfil, localizacao, dataDeNascimento);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Perfil other = (Perfil) obj;
+        return Objects.equals(biografia, other.biografia) && Objects.equals(fotoDePerfil, other.fotoDePerfil)
+                && Objects.equals(localizacao, other.localizacao)
+                && Objects.equals(dataDeNascimento, other.dataDeNascimento);
     }
 }

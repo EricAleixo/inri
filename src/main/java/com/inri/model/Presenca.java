@@ -1,5 +1,7 @@
 package com.inri.model;
 
+import java.util.Objects;
+
 import java.time.LocalDate;
 
 public class Presenca {
@@ -59,5 +61,22 @@ public class Presenca {
 
     public void setJovem(Jovem jovem) {
         this.jovem = jovem;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Presenca other = (Presenca) obj;
+        return Objects.equals(id, other.id);
     }
 }

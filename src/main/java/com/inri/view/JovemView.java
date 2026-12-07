@@ -115,7 +115,7 @@ public class JovemView extends CrudView<Jovem> {
     protected Node filtros() {
         filtroSituacao.getSelectionModel().selectFirst();
 
-        // A idade máxima nunca fica abaixo da mínima (e vice-versa).
+
         idadeMin.valueProperty().addListener((o, antes, novo) -> {
             if (novo != null && idadeMax.getValue() != null && novo > idadeMax.getValue()) {
                 idadeMax.getValueFactory().setValue(novo);
@@ -136,7 +136,6 @@ public class JovemView extends CrudView<Jovem> {
         return new VBox(10, barraBusca("Nome", "Telefone", "E-mail", "ID"), filtro);
     }
 
-    /** Spinner de idade: largo, editável e que confirma o valor digitado ao sair do campo. */
     private static Spinner<Integer> campoIdade(int inicial) {
         Spinner<Integer> campo = new Spinner<>(0, 120, inicial);
         campo.setEditable(true);

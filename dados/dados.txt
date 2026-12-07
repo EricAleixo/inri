@@ -1,0 +1,13 @@
+# INRI dados v1
+COORDENADOR|c1|Marta Souza|coordenador@inri.com|81999990001|pbkdf2$120000$eSU+TmA+ONlplli74ZZ5OA==$ZR24CH7ZTxMCor7xxqr2dDdcCO8ULiZJ3QlgsG8ZVAk=
+RESPONSAVEL|r1|Carlos Lima|responsavel@inri.com|81999990002|pbkdf2$120000$eSU+TmA+ONlplli74ZZ5OA==$ZR24CH7ZTxMCor7xxqr2dDdcCO8ULiZJ3QlgsG8ZVAk=|Pai
+JOVEM|j1|Pedro Lima|jovem@inri.com|81999990003|pbkdf2$120000$eSU+TmA+ONlplli74ZZ5OA==$ZR24CH7ZTxMCor7xxqr2dDdcCO8ULiZJ3QlgsG8ZVAk=|2007-05-20|Rua das Flores, 100 - Olinda|Ativo|r1|g1
+JOVEM|358de757|Daniel|daniel.bedregal@dcx.ufpb.br|83998671283|pbkdf2$120000$FguqQYGriQUfLzDq92IBww==$hN8fiMWl6s5vhYl/yJvePSGm/c8GaTfY6PYnydWL8ig=|2007-06-26|Rio Tinto|Afastado|\N|\N
+PERFIL|c1|Coordena o grupo há 5 anos.|\N|Recife - PE|1985-03-12
+PERFIL|r1|Pai do Pedro.|\N|Olinda - PE|1978-07-04
+PERFIL|j1|Toco violão nos encontros.|\N|Olinda - PE|2007-05-20
+GRUPO|g1|Jovens INRI|Grupo principal de jovens|2020-02-01|c1
+ENCONTRO|e1|Primeiro encontro do ano|2027-01-10|19:00|Salão paroquial|Acolhida e planejamento|g1|c1
+EVENTO|v1|Retiro de verão|Fim de semana de retiro|2027-02-20|Sítio Esperança|Retiro
+PRESENCA|p1|2027-01-10|Presente|e1|j1
+PARTICIPACAO|pt1|2027-01-05|Confirmada|j1|v1

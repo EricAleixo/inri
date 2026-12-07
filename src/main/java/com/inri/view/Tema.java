@@ -15,7 +15,6 @@ import javafx.scene.Node;
 import org.kordamp.ikonli.javafx.FontIcon;
 import javafx.util.Duration;
 
-/** Utilitários de identidade visual compartilhados pelas telas. */
 public final class Tema {
 
     private Tema() {
@@ -27,7 +26,6 @@ public final class Tema {
 
     private static Image logo;
 
-    /** Carrega o logo uma única vez e reaproveita nas telas. */
     public static Image logo() {
         if (logo == null) {
             logo = new Image(Tema.class.getResource("/com/inri/view/logo.png").toExternalForm());
@@ -35,7 +33,6 @@ public final class Tema {
         return logo;
     }
 
-    /** Logo com as bordas arredondadas, na largura pedida. */
     public static ImageView logoView(double largura) {
         Image img = logo();
         ImageView v = new ImageView(img);
@@ -57,7 +54,6 @@ public final class Tema {
         return b;
     }
 
-    /** Leve aumento ao passar o mouse e redução ao clicar. */
     public static void efeitoHover(Node n) {
         n.setOnMouseEntered(e -> escalar(n, 1.05));
         n.setOnMouseExited(e -> escalar(n, 1));
@@ -72,7 +68,6 @@ public final class Tema {
         t.play();
     }
 
-    /** Entrada suave: surge com fade e sobe alguns pixels. */
     public static void entrar(Node n, double atrasoMs) {
         n.setOpacity(0);
         n.setTranslateY(18);
@@ -93,7 +88,6 @@ public final class Tema {
         return b;
     }
 
-    /** Ícone vetorial (Font Awesome 5 via Ikonli), ex.: "fas-home". */
     public static FontIcon icone(String literal) {
         return new FontIcon(literal);
     }
